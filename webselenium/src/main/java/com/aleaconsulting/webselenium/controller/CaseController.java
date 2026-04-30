@@ -1,0 +1,24 @@
+package com.aleaconsulting.webselenium.controller;
+
+import com.aleaconsulting.webselenium.dto.response.CaseResponseDto;
+import com.aleaconsulting.webselenium.service.CaseService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/cases")
+public class CaseController {
+
+    @Autowired
+    private CaseService caseService;
+
+    @GetMapping("/fetchAll")
+    public List<CaseResponseDto> fetchCases(){
+        return  caseService.fetchAndStoreCases();
+
+    }
+}
